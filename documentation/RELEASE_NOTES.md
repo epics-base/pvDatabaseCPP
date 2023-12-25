@@ -2,6 +2,16 @@
 
 This document summarizes the changes to the module between releases.
 
+## Release 4.8.0 (UNRELEASED)
+
+* The virtual `init()` method of `class PVSupport` has been made un-virtual,
+  and the base-class implementation always returns `false` as it should not be used.
+  The `ControlSupport` and `ScalarAlarmSupport` derived classes already provided
+  their own implementations but needed different method arguments, so a virtual
+  base-class method couldn't be used anyway.
+  Those derived classes aren't used internally at all, although they were once
+  used in Marty Kraimer's exampleCPP repository.
+
 ## Release 4.7.2 (EPICS 7.0.9, Feb 2025)
 
 * Resolved issue with changed field set in the case where the top level (master)
