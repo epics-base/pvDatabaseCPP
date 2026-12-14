@@ -4,8 +4,8 @@ This document summarizes the changes to the module between releases.
 
 ## Release 4.8.0 (UNRELEASED)
 
-* The virtual `init()` method of `class PVSupport` has been made un-virtual,
-  and the base-class implementation always returns `false` as it should not be used.
+* The virtual `init()` method of `class PVSupport` has been made un-virtual.
+  The base-class implementation now returns `false` as it should not be used.
   The `ControlSupport` and `ScalarAlarmSupport` derived classes already provided
   their own implementations but needed different method arguments, so a virtual
   base-class method couldn't be used anyway.
@@ -15,9 +15,9 @@ This document summarizes the changes to the module between releases.
 ## Release 4.7.2 (EPICS 7.0.9, Feb 2025)
 
 * Resolved issue with changed field set in the case where the top level (master)
-field ("_") is not requested by the client, but the master field callback causes
-all fields to be marked as updated, rather than only those fields that have
-actually been modified.
+  field (`"_"`) is not requested by the client, but the master field callback
+  causes all fields to be marked as updated, rather than only those fields that
+  have actually been modified.
 
 ## Release 4.7.1 (EPICS 7.0.8, Dec 2023)
 
@@ -29,25 +29,32 @@ actually been modified.
 
   The plugin parameters are optional and are described bellow:
 
-  - group: this parameter indicates a group that client application belongs to (default value: "default"); groups of clients are completely independent of each other
+  + `group`: A parameter naming a group that this client application
+    belongs to. Default value: `default`.
+    groups of clients are completely independent of each other.
+  + `set`: A parameter maing a client set that this application belongs to
+    within its group. Default value: `default`.
+  + `trigger`: The PV structure field that distinguishes different channel
+    updates. Default value: `timeStamp`.
+    For example, for area detector images the `uniqueId` field of the `NTND`
+    structure is appropriate.
+  + `updates`: How many sequential updates a client (or set of clients) will
+    receive before the data distributor switches to the next client. Default
+    value: `1`.
+  + `mode`: How channel updates should be distributed between clients in a set:
+    - `one`: Each update goes to one client per set,
+    - `all`: Each update goes to all clients in a set,
+    - The default is `one` if no client set is named, or `all` if a set name
+      is provided.
 
-  - set: this parameter designates a client set that application belongs to within its group (default value: "default")
+  For more information and examples of usage see the
+  [plugin documentation](dataDistributorPlugin.md).
 
-  - trigger: this is the PV structure field that distinguishes different channel updates (default value: "timeStamp"); for example, for area detector images one could use the "uniqueId" field of the NTND structure
-
-  - updates: this parameter configures how many sequential updates a client (or a set of clients) will receive before the data distributor starts updating the next one (default value: "1")
-
-  - mode: this parameter configures how channel updates are to be distributed between clients in a set:
-    - one: update goes to one client per set
-    - all: update goes to all clients in a set
-    - default is "one" if client set id is not specified, and "all" if set id is specified
-
-  For more information and examples of usage see the [plugin documentation](dataDistributorPlugin.md).
 
 ## Release 4.7.0 (EPICS 7.0.7, Sep 2022)
 
-* Added support for the whole structure (master field) server side plugins.
-  The whole structure is identified as the `_` string, and a pvRequest string
+* Added support for the whole structure (master field) server side plugins. The
+  whole structure is identified as the `"_"` string, and a `pvRequest` string
   that applies a plugin to it takes the form:
 
   `field(_[XYZ=A:3;B:uniqueId])`
@@ -55,12 +62,15 @@ actually been modified.
   where `XYZ` is the name of a specific filter plugin that takes parameters
   `A` and `B` with values `3` and `uniqueId` respectively.
 
+
 ## Release 4.6.0 (EPICS 7.0.6, Jul 2021)
 
 * Access Security is now supported.
-* <b>special</b> has been revised and extended.
-* addRecord, removeRecord, processRecord, and traceRecord are replaced by pvdbcr versions.
-* <b>support</b> is DEPRECATED
+* `special` has been revised and extended.
+* `addRecord`, `removeRecord`, `processRecord` and `traceRecord` are replaced
+with `pvdbcr` versions.
+* `support` is DEPRECATED
+
 
 ## Release 4.5.3 (EPICS 7.0.5, Feb 2021)
 
@@ -68,35 +78,38 @@ actually been modified.
   Any application code that was previously calling these can just remove
   those calls.
 
+
 ## Release 4.5.2 (EPICS 7.0.3.2, May 2020)
 
-* plugin support is new
-* fixed issues #53 and #52
+* Plugin support is new.
+* Fixed GitHub issues #53 and #52.
+
 
 ## Release 4.5.1 (EPICS 7.0.3.1, Nov 2019)
 
-* addRecord is new.
+* `addRecord` is new.
 * Doxygen updates and read-the-docs integration.
 
 
 ## Release 4.5.0 (EPICS 7.0.3, Jul 2019)
 
-* support is a new feature.
-* processRecord is new.
+* `support` is a new feature.
+* `processRecord` is new.
 
 
 ## Release 4.4.2 (EPICS 7.0.2.2, Apr 2019)
 
-Formerly if a client makes a request for a subfield of a non structure field
-it resulted in a crash.
-
+Formerly if a client makes a request for a subfield of a non structure field it
+resulted in a crash.
 Now if a request is made for a subfield of a non structure field
 
-1) if the field is not a union an exception is thrown which is passed to the client.
-2) if the field is a union
-    a) if more than one subfield is requested an exception is thrown 
-    b) if the subfield is the type for the current union the request succeeds
-    c) if type is not the same an exception is thrown
+1. If the field is not a `union` an exception is thrown and passed to the
+client.
+
+2. If the field is a union:
+  + if more than one subfield is requested, an exception is thrown.
+  + if the subfield is the type as the current `union`, the request succeeds.
+  + if type is not the same, an exception is thrown.
 
 
 ## Release 4.4.1 (EPICS 7.0.2.1, Mar 2019)
@@ -107,7 +120,8 @@ Now if a request is made for a subfield of a non structure field
 
 ## Release 4.4 (EPICS 7.0.2, Dec 2018)
 
-* pvCopy is now implemented in pvDatabaseCPP. The version in pvDatacPP can be deprecated.
+* `pvCopy` is now implemented in pvDatabaseCPP.
+  The version in pvDatacPP can be deprecated.
 * plugin support is implemented.
 
 
