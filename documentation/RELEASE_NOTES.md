@@ -4,6 +4,8 @@ This document summarizes the changes to the module between releases.
 
 ## Release 4.8.0 (UNRELEASED)
 
+* Updates to fix warnings and builds on newer C++ compilers.
+* Adjustment for determining which is the master field (PR #83).
 * The virtual `init()` method of `class PVSupport` has been made un-virtual.
   The base-class implementation now returns `false` as it should not be used.
   The `ControlSupport` and `ScalarAlarmSupport` derived classes already provided
